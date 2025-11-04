@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tienda Ropa</title>
+  <link rel="stylesheet" href="estyle.css">
+</head>
+<body>
+
+  <!-- Menú hamburguesa -->
+   <header>
+    <div><h2>MAHER</h2></div>
+    <div class="menu-toggle" id="menu-toggle">&#9776;</div>
+    <nav class="menu" id="menu">
+      <a href="index.html">INICIO</a>
+      <a href="HOMBRE.html">HOMBRE</a>
+      <a href="MUJER.html">MUJER</a>
+      <a href="NOSOTROS.html">NOSOTROS</a>
+      <a href="CONTACTO.html">CONTACTO</a>
+      <a href="MODULO.html">MODULO</a>
+       <a href="CARRITO.html">CARRITO 🛒</a>
+    </nav>
+  </header>
+<style>
+    /* ======== RESET ======== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+     
+    }
+
+    /* ======== FONDO Y CONTENEDOR ======== */
+    body {
+      background-color: #000;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 600px;
+      padding: 30px;
+    }
+
+    /* ======== TÍTULOS ======== */
+    h1, h2 {
+      margin-bottom: 25px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    h1 {
+      color: #ffffff;
+      font-size: 32px;
+    }
+
+    h2 {
+      color: #ffffff;
+      font-size: 24px;
+      margin-top: 40px;
+    }
+
+    /* ======== BOTONES / LINKS ======== */
+    .btn {
+      display: inline-block;
+      margin: 10px;
+      padding: 12px 25px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 18px;
+      color: white;
+      transition: all 0.3s ease;
+    }
+
+    /* WhatsApp */
+    .whatsapp {
+      background-color: #26d853;
+    }
+
+    .whatsapp:hover {
+      background-color: #26d853;
+    }
+
+    /* Facebook */
+    .facebook {
+      background-color: #1877F2;
+    }
+
+    .facebook:hover {
+      background-color: #0f5fc4;
+    }
+
+    /* Instagram */
+    .instagram {
+      background: linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5);
+    }
+
+    .instagram:hover {
+      opacity: 0.8;
+    }
+    /* Ubicacion */
+    .Ubicacion {
+      background-color: #830000;
+    }
+
+    .Ubicacion:hover {
+      background-color: #6d0000;
+    }
+  </style>
+</head>
+<body>
+<br>
+<br>
+<br>
+  <div class="container">
+    <h1>📞 Contáctanos</h1>
+
+    <a href="https://wa.me/573001112233" target="_blank" class="btn whatsapp">
+      💬 Escríbenos por WhatsApp
+    </a>
+
+    <h2>🌐 Nuestras Redes Sociales</h2>
+
+    <div class="social-links">
+      <a href="https://www.facebook.com" target="_blank" class="btn facebook">📘 Facebook</a>
+      <a href="https://www.instagram.com/maher_sport67/" target="_blank" class="btn instagram">📸 Instagram</a>
+      <a href="https://www.google.com/maps/place/4%C2%B036'08.0%22N+74%C2%B004'46.5%22W/@4.6022343,-74.0821569,17z/data=!3m1!4b1!4m4!3m3!8m2!3d4.6022343!4d-74.079582?entry=ttu&g_ep=EgoyMDI1MTAwOC4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="btn Ubicacion">📍 Ubicación</a>
+    </div>
+  </div>
+
+</body>
+</html>
+  <script>
+    // Menú hamburguesa
+    const toggle = document.getElementById('menu-toggle');
+    const menu = document.getElementById('menu');
+    toggle.addEventListener('click', () => {
+      menu.classList.toggle('active');
+    });
+
+    // Visor de imágenes
+    const images = document.querySelectorAll("#viewer img");
+    let index = 0;
+
+    function showImage(i) {
+      images.forEach((img, idx) => {
+        img.classList.toggle("active", idx === i);
+      });
+    }
+
+    document.getElementById("next").addEventListener("click", () => {
+      index = (index + 1) % images.length;
+      showImage(index);
+    });
+
+    document.getElementById("prev").addEventListener("click", () => {
+      index = (index - 1 + images.length) % images.length;
+      showImage(index);
+    });
+
+    // Mostrar la primera al inicio
+    showImage(index);
+</script>
+
+</body>
+</html>

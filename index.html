@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tienda Ropa</title>
+  <link rel="stylesheet" href="estyle.css">
+</head>
+<body>
+
+  <!-- Menú hamburguesa -->
+   <header>
+    <div><h2>MAHER</h2></div>
+    <div class="menu-toggle" id="menu-toggle">&#9776;</div>
+    <nav class="menu" id="menu">
+      <a href="index.html">INICIO</a>
+      <a href="HOMBRE.html">HOMBRE</a>
+      <a href="MUJER.html">MUJER</a>
+      <a href="NOSOTROS.html">NOSOTROS</a>
+      <a href="CONTACTO.html">CONTACTO</a>
+      <a href="MODULO.html">MODULO</a>
+      <a href="CARRITO.html">CARRITO 🛒</a>
+    </nav>
+  </header>
+
+  <!-- Sección Hero -->
+  <section class="hero">
+    <div class="image-viewer" id="viewer">
+      <img src="imagenes/chaquetas champion.jpeg" alt="Imagen 1" class="active">
+      <img src="imagenes/chamquetas north face.2.jpeg" alt="Imagen 2">
+       <img src="imagenes/chaquetas north face.jpeg" alt="Imagen 3">
+       <img src="imagenes/camisetas amiri.4.jpeg" alt="Imagen 4">
+       <img src="imagenes/camisetas chrome hearts.jpeg" alt="Imagen 5">
+       <img src="imagenes/camisetas prada (2) (1).jpeg" alt="Imagen 6">
+       <img src="imagenes/portada jeans.1.jpeg" alt="Imagen 7">
+         <img src="imagenes/portada jeans.2.jpeg" alt="Imagen 8">
+           <img src="imagenes/portada jeans.3.jpeg" alt="Imagen 9">
+           <img src="imagenes/portada conjunto.2.jpeg" alt="Imagen 9">
+           <img src="imagenes/portada de conjunto.1.jpeg" alt="Imagen 9">
+           <img src="imagenes/portada conjunto.3.jpeg" alt="Imagen 9">
+          
+       
+       
+       
+       
+      
+    </div>
+
+    <!-- Flechas de navegación -->
+    <button class="prev" id="prev">&#10094;</button>
+    <button class="next" id="next">&#10095;</button>
+
+    <!-- Texto y botón -->
+    <div class="overlay">
+      <h1>DESCUBRE TODO NUESTRO CATALOGO</h1>
+      <a href="HOMBRE.html" class="btn">Ver Catalogo</a>
+    </div>
+  </section>
+  <hr>
+  <section class="categories">
+    <div class="category">
+      <h3>JEANS</h3>
+      <img src="imagenes/pantalon amiri con diseño azul claro.7.jpeg" alt="Jeans">
+    </div>
+    <div class="category">
+      <h3>CAMISETAS</h3>
+      <img src="imagenes/CAMISETA SOLO TONO AMIRI.jpg" alt="Camisetas">
+    </div>
+    <div class="category">
+      <h3>CHAQUETAS</h3>
+      <img src="imagenes/chaqueta negra north face.jpeg" alt="Chaquetas">
+    </div>
+    <div class="category">
+      <h3>CONJUNTOS</h3>
+      <img src="imagenes/conjunto blanco espalda amiri (1).jpeg" alt="Chaquetas">
+    </div>
+  </section>
+  
+  <script src="script.js"></script>
+</body>
+
+  <script>
+    // Menú hamburguesa
+    const toggle = document.getElementById('menu-toggle');
+    const menu = document.getElementById('menu');
+    toggle.addEventListener('click', () => {
+      menu.classList.toggle('active');
+    });
+
+    // Visor de imágenes
+    const images = document.querySelectorAll("#viewer img");
+    let index = 0;
+
+    function showImage(i) {
+      images.forEach((img, idx) => {
+        img.classList.toggle("active", idx === i);
+      });
+    }
+
+    document.getElementById("next").addEventListener("click", () => {
+      index = (index + 1) % images.length;
+      showImage(index);
+    });
+
+    document.getElementById("prev").addEventListener("click", () => {
+      index = (index - 1 + images.length) % images.length;
+      showImage(index);
+    });
+
+    // Mostrar la primera al inicio
+    showImage(index);
+</script>
+
+</body>
+</html>

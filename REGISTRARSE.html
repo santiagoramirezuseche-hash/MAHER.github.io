@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tienda Ropa</title>
+  <link rel="stylesheet" href="stilo.css">
+
+</head>
+<body>
+
+
+   <header>
+    <div><h2>MAHER</h2></div>
+    <div class="menu-toggle" id="menu-toggle">&#9776;</div>
+    <nav class="menu" id="menu">
+      <a href="index.html">INICIO</a>
+      <a href="HOMBRE.html">HOMBRE</a>
+      <a href="MUJER.html">MUJER</a>
+      <a href="NOSOTROS.html">NOSOTROS</a>
+      <a href="CONTACTO.html">CONTACTO</a>
+      <a href="REGISTRARSE.html">REGISTRARSE</a>
+    </nav>
+  </header>
+  
+  
+
+  <nav class="menu" id="menu">
+    <a href="index.html">Inicio</a>
+    <a href="nosotros.html">Nosotros</a>
+    <a href="servicios.html">Servicios</a>
+    <a href="contacto.html">Contacto</a>
+  </nav>
+
+  <!-- Contenedor del formulario -->
+  <div class="container">
+    <div class="form-box" id="login-box">
+      <h2>Iniciar Sesión</h2>
+      <form id="loginForm">
+        <input type="email" id="loginEmail" placeholder="Correo electrónico" required>
+        <input type="password" id="loginPassword" placeholder="Contraseña" required>
+        <button type="submit">Iniciar Sesión</button>
+        <p>¿No tienes cuenta? <a href="#" onclick="toggleForm()">Regístrate aquí</a></p>
+      </form>
+    </div>
+
+    <div class="form-box hidden" id="register-box">
+      <h2>Registro</h2>
+      <form id="registerForm">
+        <input type="text" id="firstName" placeholder="Nombres" required>
+        <input type="text" id="lastName" placeholder="Apellidos" required>
+        <input type="email" id="registerEmail" placeholder="Correo electrónico" required>
+        <input type="password" id="registerPassword" placeholder="Crear contraseña" required>
+        <button type="submit">Crear cuenta</button>
+        <p>¿Ya tienes cuenta? <a href="#" onclick="toggleForm()">Inicia sesión aquí</a></p>
+      </form>
+    </div>
+
+    <div id="messageBox" class="message"></div>
+  </div>
+
+
+  <script src="scriptregistrarse.js"></script>
+<script>
+    // Menú hamburguesa
+    const toggle = document.getElementById('menu-toggle');
+    const menu = document.getElementById('menu');
+    toggle.addEventListener('click', () => {
+      menu.classList.toggle('active');
+    });
+
+    // Visor de imágenes
+    const images = document.querySelectorAll("#viewer img");
+    let index = 0;
+
+    function showImage(i) {
+      images.forEach((img, idx) => {
+        img.classList.toggle("active", idx === i);
+      });
+    }
+
+    document.getElementById("next").addEventListener("click", () => {
+      index = (index + 1) % images.length;
+      showImage(index);
+    });
+
+    document.getElementById("prev").addEventListener("click", () => {
+      index = (index - 1 + images.length) % images.length;
+      showImage(index);
+    });
+
+    // Mostrar la primera al inicio
+    showImage(index);
+  </script>
+
+</body>
+</html>

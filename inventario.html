@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Completo MAHER - Inventario & Ventas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #000000;
+            color: #000000;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 25px;
+            background: linear-gradient(135deg, #000000, #6b0303);
+            color: white;
+            border-radius: 15px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 1024px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .section {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .section h2 {
+            color: #000000;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #6d0505;
+            font-size: 1.5rem;
+        }
+
+        /* ESTILOS PARA INVENTARIO */
+        .inventory-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .inventory-table th {
+            background-color: #000000;
+            color: white;
+            padding: 15px 20px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+
+        .inventory-table td {
+            padding: 12px 20px;
+            border-bottom: 1px solid #3a3939;
+        }
+
+        .inventory-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .inventory-table tr:hover {
+            background-color: #424242;
+        }
+
+        .product-col {
+            width: 60%;
+        }
+
+        .quantity-col, .remaining-col {
+            width: 20%;
+            text-align: center;
+        }
+
+        .low-stock {
+            color: #5c0c03;
+            font-weight: bold;
+        }
+
+        .critical-stock {
+            color: #580a01;
+            font-weight: bold;
+            background-color: #ffeaea;
+        }
+
+        /* ESTILOS PARA VENTAS */
+        .sales-form {
+            display: grid;
+            gap: 15px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #2c3e50;
+        }
+
+        .form-group input, .form-group select {
+            padding: 12px 15px;
+            border: 2px solid #000000;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #002b47;
+        }
+
+        .btn {
+            padding: 15px 25px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 16px;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: #045224;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #023b1b;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #053555;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #072c46;
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: #4d0901;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #360802;
+            transform: translateY(-2px);
+        }
+
+        /* RESUMEN */
+        .summary-section {
+            margin-bottom: 30px;
+        }
+
+        .summary-section h3 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #fdfdfd;
+            font-size: 1.6rem;
+        }
+
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .summary-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            display: flex;
+            align-items: center;
+            transition: transform 0.3s ease;
+        }
+
+        .summary-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .summary-icon {
+            font-size: 3rem;
+            margin-right: 20px;
+        }
+
+        .summary-content {
+            flex: 1;
+        }
+
+        .summary-number {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .summary-label {
+            font-size: 1rem;
+            color: #7f8c8d;
+            margin-top: 8px;
+        }
+
+        /* VENTAS RECIENTES */
+        .recent-sales {
+            margin-top: 20px;
+        }
+
+        .sales-list {
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 10px;
+        }
+
+        .sale-item {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 15px;
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+            align-items: center;
+        }
+
+        .sale-item:last-child {
+            border-bottom: none;
+        }
+
+        .sale-product {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .sale-quantity, .sale-price, .sale-total {
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .sale-quantity {
+            color: #e74c3c;
+        }
+
+        .sale-price {
+            color: #3498db;
+        }
+
+        .sale-total {
+            color: #27ae60;
+        }
+
+        /* CONTROLES */
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+
+        /* NOTIFICACIONES */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            border-radius: 8px;
+            color: white;
+            font-weight: bold;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .notification.success {
+            background-color: #045727;
+        }
+
+        .notification.error {
+            background-color: #5f0d04;
+        }
+
+        .notification.info {
+            background-color: #012c49;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .dashboard {
+                gap: 20px;
+            }
+            
+            .section {
+                padding: 20px;
+            }
+            
+            .inventory-table th, 
+            .inventory-table td {
+                padding: 10px 12px;
+                font-size: 0.9rem;
+            }
+            
+            .summary-cards {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .sale-item {
+                grid-template-columns: 1fr;
+                gap: 8px;
+                text-align: center;
+            }
+            
+            .controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .controls .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="page-header">
+            <h1>MAHER - SISTEMA COMPLETO</h1>
+            <p>Gestión de Inventario y Ventas en Tiempo Real</p>
+        </header>
+
+        <div class="summary-section">
+            <h3>📊 RESUMEN GENERAL</h3>
+            <div class="summary-cards">
+                <div class="summary-card">
+                    <div class="summary-icon">📦</div>
+                    <div class="summary-content">
+                        <div class="summary-number" id="total-products">0</div>
+                        <div class="summary-label">Total Productos</div>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-icon">🛒</div>
+                    <div class="summary-content">
+                        <div class="summary-number" id="sold-products">0</div>
+                        <div class="summary-label">Productos Vendidos</div>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-icon">📈</div>
+                    <div class="summary-content">
+                        <div class="summary-number" id="available-products">0</div>
+                        <div class="summary-label">Disponibles</div>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-icon">💰</div>
+                    <div class="summary-content">
+                        <div class="summary-number" id="total-revenue">$0</div>
+                        <div class="summary-label">Ingresos Totales</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard">
+            <!-- SECCIÓN DE INVENTARIO -->
+            <div class="section">
+                <h2>📦 INVENTARIO DE PRODUCTOS</h2>
+                <div class="inventory-table-container">
+                    <table class="inventory-table">
+                        <thead>
+                            <tr>
+                                <th class="product-col">PRODUCTO</th>
+                                <th class="quantity-col">STOCK INICIAL</th>
+                                <th class="remaining-col">STOCK ACTUAL</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventory-body">
+                            <!-- Los productos se cargarán aquí -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- SECCIÓN DE VENTAS -->
+            <div class="section">
+                <h2>💰 REGISTRAR VENTA</h2>
+                <form id="sales-form" class="sales-form">
+                    <div class="form-group">
+                        <label for="product">Producto:</label>
+                        <select id="product" required>
+                            <option value="">Selecciona un producto</option>
+                            <!-- Los productos se cargarán dinámicamente -->
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="quantity">Cantidad:</label>
+                        <input type="number" id="quantity" min="1" value="1" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="price">Precio Unitario:</label>
+                        <input type="number" id="price" min="0" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="client">Cliente (opcional):</label>
+                        <input type="text" id="client" placeholder="Nombre del cliente">
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">✅ Registrar Venta</button>
+                </form>
+
+                <div class="recent-sales">
+                    <h3 style="margin-top: 25px; margin-bottom: 15px;">🔄 VENTAS RECIENTES</h3>
+                    <div class="sales-list" id="sales-list">
+                        <!-- Las ventas recientes se mostrarán aquí -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button id="reset-btn" class="btn btn-danger">🔄 Reiniciar Sistema</button>
+            <button id="export-btn" class="btn btn-secondary">📊 Exportar Datos</button>
+            <button onclick="window.location.href='MODULO.html'" class="btn btn-secondary">
+                ← Volver al Panel Principal
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // LISTA COMPLETA DE PRODUCTOS
+        const productos = [
+            // Conjuntos
+            { nombre: "Conjunto negro Amiri", precio: 120000 },
+            { nombre: "Conjunto blanco Amiri", precio: 120000 },
+            { nombre: "Conjunto negro Hugo Boss", precio: 120000 },
+            { nombre: "Conjunto blanco Hugo Boss", precio: 120000 },
+            { nombre: "Conjunto blanco Chrome Hearts", precio: 120000 },
+            { nombre: "Conjunto negro Chrome Hearts", precio: 120000 },
+            
+            // Chaquetas North Face
+            { nombre: "Chaqueta negra North Face", precio: 140000 },
+            { nombre: "Chaqueta Blanca North Face", precio: 140000 },
+            { nombre: "Chaqueta Gris con Blanco North Face", precio: 140000 },
+            { nombre: "Chaqueta Caqui con blanco North Face", precio: 140000 },
+            { nombre: "Chaqueta Naranja North Face", precio: 140000 },
+            { nombre: "Chaqueta Negra con rojo North Face", precio: 140000 },
+            { nombre: "Chaqueta Verde Oscuro North Face", precio: 140000 },
+            { nombre: "Chaqueta 1.1 Negra", precio: 120000 },
+            { nombre: "Doble chaqueta North face", precio: 200000 },
+            { nombre: "Chaquetas champion", precio: 140000 },
+            { nombre: "Chaquetas north face", precio: 140000 },
+            
+            // Chaquetas Nacionales
+            { nombre: "Chaqueta Nacional", precio: 130000 },
+            
+            // Camisetas
+            { nombre: "Camisetas Amiri", precio: 60000 },
+            { nombre: "Camisetas Chrome Hearts", precio: 60000 },
+            { nombre: "Camiseta Christian Dior", precio: 60000 },
+            { nombre: "Camiseta Dream Jeans", precio: 60000 },
+            { nombre: "Camisetas Hugo Boss", precio: 60000 },
+            { nombre: "Camisetas Louis Vuitton", precio: 60000 },
+            { nombre: "Camisetas Monastery", precio: 60000 },
+            
+            // Pantalones
+            { nombre: "Pantalon Amiri Azul con rotos", precio: 140000 },
+            { nombre: "Pantalon Amiri Azul Claro con diseño", precio: 140000 },
+            { nombre: "Pantalon Amiri Negro con rotos", precio: 140000 },
+            { nombre: "Pantalon con manchas azules Amiri", precio: 140000 },
+            { nombre: "Pantalon Amiri con diseño", precio: 140000 },
+            { nombre: "Pantalon con diseño", precio: 140000 },
+            { nombre: "Pantalon Amiri con manchas naranjas", precio: 140000 },
+            { nombre: "Pantalon Amiri con Rotos", precio: 140000 },
+            { nombre: "Pantalon Gris con rotos", precio: 140000 },
+            { nombre: "Pantalon azul ancho", precio: 95000 },
+            { nombre: "Pantalon blanco ancho", precio: 95000 },
+            { nombre: "Pantalon azul claro ancho", precio: 95000 },
+            { nombre: "Pantalon azul oscuro ancho", precio: 95000 },
+            
+            // Jeans
+            { nombre: "Jean studio F Azul medio", precio: 75000 },
+            { nombre: "Jean studio F azul oscuro", precio: 75000 },
+            { nombre: "Jean studio F Azul", precio: 75000 },
+            { nombre: "Jean studio F Negro", precio: 75000 },
+            { nombre: "Jean studio F Azul Claro", precio: 75000 },
+            { nombre: "Jean studio F bota campana azul", precio: 75000 }
+        ];
+
+        // ESTADO DEL SISTEMA
+        let inventario = {};
+        let ventas = [];
+        let ingresosTotales = 0;
+
+        // INICIALIZAR SISTEMA
+        function inicializarSistema() {
+            cargarDatos();
+            renderizarProductos();
+            renderizarInventario();
+            actualizarResumen();
+            cargarVentasRecientes();
+        }
+
+        // CARGAR DATOS DESDE LOCALSTORAGE
+        function cargarDatos() {
+            // Cargar inventario
+            const inventarioGuardado = localStorage.getItem('inventario-maher-completo');
+            if (inventarioGuardado) {
+                inventario = JSON.parse(inventarioGuardado);
+            } else {
+                // Crear inventario inicial
+                productos.forEach(producto => {
+                    inventario[producto.nombre] = {
+                        stockInicial: 50,
+                        stockActual: 50,
+                        precio: producto.precio,
+                        ventasAcumuladas: 0
+                    };
+                });
+                guardarDatos();
+            }
+
+            // Cargar ventas
+            const ventasGuardadas = localStorage.getItem('ventas-maher-completo');
+            if (ventasGuardadas) {
+                ventas = JSON.parse(ventasGuardadas);
+            }
+
+            // Cargar ingresos
+            const ingresosGuardados = localStorage.getItem('ingresos-maher-completo');
+            if (ingresosGuardados) {
+                ingresosTotales = parseFloat(ingresosGuardados);
+            }
+        }
+
+        // GUARDAR DATOS EN LOCALSTORAGE
+        function guardarDatos() {
+            localStorage.setItem('inventario-maher-completo', JSON.stringify(inventario));
+            localStorage.setItem('ventas-maher-completo', JSON.stringify(ventas));
+            localStorage.setItem('ingresos-maher-completo', ingresosTotales.toString());
+        }
+
+        // RENDERIZAR PRODUCTOS EN EL SELECT
+        function renderizarProductos() {
+            const select = document.getElementById('product');
+            select.innerHTML = '<option value="">Selecciona un producto</option>';
+            
+            productos.forEach(producto => {
+                const option = document.createElement('option');
+                option.value = producto.nombre;
+                option.textContent = `${producto.nombre} - $${producto.precio.toLocaleString()}`;
+                option.dataset.precio = producto.precio;
+                select.appendChild(option);
+            });
+
+            // Actualizar precio cuando se selecciona un producto
+            select.addEventListener('change', function() {
+                const selectedOption = this.options[this.selectedIndex];
+                if (selectedOption.dataset.precio) {
+                    document.getElementById('price').value = selectedOption.dataset.precio;
+                }
+            });
+        }
+
+        // RENDERIZAR TABLA DE INVENTARIO
+        function renderizarInventario() {
+            const tbody = document.getElementById('inventory-body');
+            tbody.innerHTML = '';
+            
+            productos.forEach(productoObj => {
+                const producto = productoObj.nombre;
+                const fila = document.createElement('tr');
+                
+                // Columna de producto
+                const celdaProducto = document.createElement('td');
+                celdaProducto.textContent = producto;
+                
+                // Columna de stock inicial
+                const celdaInicial = document.createElement('td');
+                celdaInicial.textContent = inventario[producto].stockInicial;
+                celdaInicial.style.textAlign = 'center';
+                
+                // Columna de stock actual
+                const celdaActual = document.createElement('td');
+                celdaActual.textContent = inventario[producto].stockActual;
+                celdaActual.style.textAlign = 'center';
+                celdaActual.style.fontWeight = 'bold';
+                
+                // Resaltar productos con stock bajo
+                if (inventario[producto].stockActual < 5) {
+                    celdaActual.classList.add('critical-stock');
+                } else if (inventario[producto].stockActual < 10) {
+                    celdaActual.classList.add('low-stock');
+                }
+                
+                fila.appendChild(celdaProducto);
+                fila.appendChild(celdaInicial);
+                fila.appendChild(celdaActual);
+                
+                tbody.appendChild(fila);
+            });
+        }
+
+        // ACTUALIZAR RESUMEN
+        function actualizarResumen() {
+            const totalProductos = productos.length;
+            const productosVendidos = productos.reduce((total, productoObj) => {
+                const producto = productoObj.nombre;
+                return total + (inventario[producto].stockInicial - inventario[producto].stockActual);
+            }, 0);
+            
+            const productosDisponibles = productos.reduce((total, productoObj) => {
+                const producto = productoObj.nombre;
+                return total + inventario[producto].stockActual;
+            }, 0);
+            
+            document.getElementById('total-products').textContent = totalProductos;
+            document.getElementById('sold-products').textContent = productosVendidos;
+            document.getElementById('available-products').textContent = productosDisponibles;
+            document.getElementById('total-revenue').textContent = `$${ingresosTotales.toLocaleString()}`;
+        }
+
+        // REGISTRAR VENTA
+        function registrarVenta(event) {
+            event.preventDefault();
+            
+            const productoSelect = document.getElementById('product');
+            const cantidadInput = document.getElementById('quantity');
+            const precioInput = document.getElementById('price');
+            const clienteInput = document.getElementById('client');
+            
+            const producto = productoSelect.value;
+            const cantidad = parseInt(cantidadInput.value);
+            const precio = parseFloat(precioInput.value);
+            const cliente = clienteInput.value || 'Cliente no registrado';
+            
+            if (!producto) {
+                mostrarNotificacion('Por favor selecciona un producto', 'error');
+                return;
+            }
+            
+            if (inventario[producto].stockActual < cantidad) {
+                mostrarNotificacion(`Stock insuficiente. Solo quedan ${inventario[producto].stockActual} unidades`, 'error');
+                return;
+            }
+            
+            // Actualizar inventario
+            inventario[producto].stockActual -= cantidad;
+            inventario[producto].ventasAcumuladas += cantidad;
+            
+            // Calcular total
+            const total = cantidad * precio;
+            ingresosTotales += total;
+            
+            // Registrar venta
+            const venta = {
+                producto: producto,
+                cantidad: cantidad,
+                precio: precio,
+                total: total,
+                cliente: cliente,
+                fecha: new Date().toLocaleString()
+            };
+            
+            ventas.unshift(venta); // Agregar al inicio
+            if (ventas.length > 10) {
+                ventas = ventas.slice(0, 10); // Mantener solo las 10 más recientes
+            }
+            
+            // Guardar y actualizar
+            guardarDatos();
+            renderizarInventario();
+            actualizarResumen();
+            cargarVentasRecientes();
+            
+            // Limpiar formulario
+            productoSelect.value = '';
+            cantidadInput.value = 1;
+            precioInput.value = '';
+            clienteInput.value = '';
+            
+            mostrarNotificacion(`✅ Venta registrada: ${cantidad} ${producto} - Total: $${total.toLocaleString()}`, 'success');
+        }
+
+        // CARGAR VENTAS RECIENTES
+        function cargarVentasRecientes() {
+            const salesList = document.getElementById('sales-list');
+            salesList.innerHTML = '';
+            
+            if (ventas.length === 0) {
+                salesList.innerHTML = '<div style="text-align: center; padding: 20px; color: #7f8c8d;">No hay ventas recientes</div>';
+                return;
+            }
+            
+            ventas.forEach(venta => {
+                const saleItem = document.createElement('div');
+                saleItem.className = 'sale-item';
+                saleItem.innerHTML = `
+                    <div class="sale-product">${venta.producto}</div>
+                    <div class="sale-quantity">${venta.cantidad} und</div>
+                    <div class="sale-price">$${venta.precio.toLocaleString()}</div>
+                    <div class="sale-total">$${venta.total.toLocaleString()}</div>
+                `;
+                salesList.appendChild(saleItem);
+            });
+        }
+
+        // REINICIAR SISTEMA
+        function reiniciarSistema() {
+            if (confirm('¿Estás seguro de que deseas reiniciar todo el sistema? Se perderán todos los datos de ventas e inventario.')) {
+                localStorage.removeItem('inventario-maher-completo');
+                localStorage.removeItem('ventas-maher-completo');
+                localStorage.removeItem('ingresos-maher-completo');
+                
+                inventario = {};
+                ventas = [];
+                ingresosTotales = 0;
+                
+                inicializarSistema();
+                mostrarNotificacion('Sistema reiniciado correctamente', 'success');
+            }
+        }
+
+        // EXPORTAR DATOS
+        function exportarDatos() {
+            const datos = {
+                fecha: new Date().toISOString(),
+                inventario: inventario,
+                ventas: ventas,
+                resumen: {
+                    totalProductos: productos.length,
+                    productosVendidos: productos.reduce((total, productoObj) => {
+                        const producto = productoObj.nombre;
+                        return total + (inventario[producto].stockInicial - inventario[producto].stockActual);
+                    }, 0),
+                    productosDisponibles: productos.reduce((total, productoObj) => {
+                        const producto = productoObj.nombre;
+                        return total + inventario[producto].stockActual;
+                    }, 0),
+                    ingresosTotales: ingresosTotales
+                }
+            };
+            
+            const datosJSON = JSON.stringify(datos, null, 2);
+            const blob = new Blob([datosJSON], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `sistema-maher-${new Date().toISOString().split('T')[0]}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            mostrarNotificacion('Datos exportados correctamente', 'success');
+        }
+
+        // MOSTRAR NOTIFICACIÓN
+        function mostrarNotificacion(mensaje, tipo) {
+            const notificacion = document.createElement('div');
+            notificacion.textContent = mensaje;
+            notificacion.classList.add('notification', tipo);
+            
+            document.body.appendChild(notificacion);
+            
+            setTimeout(() => {
+                notificacion.style.opacity = '0';
+                setTimeout(() => {
+                    if (notificacion.parentNode) {
+                        notificacion.parentNode.removeChild(notificacion);
+                    }
+                }, 300);
+            }, 3000);
+        }
+
+        // EVENT LISTENERS
+        document.addEventListener('DOMContentLoaded', function() {
+            inicializarSistema();
+            
+            document.getElementById('sales-form').addEventListener('submit', registrarVenta);
+            document.getElementById('reset-btn').addEventListener('click', reiniciarSistema);
+            document.getElementById('export-btn').addEventListener('click', exportarDatos);
+        });
+    </script>
+</body>
+</html>

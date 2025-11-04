@@ -1,0 +1,250 @@
+/* Reset */
+div h2{
+    justify-content:center;
+    color:rgb(252, 252, 252);
+    font-size:45px;
+    font-family:"Robot",serif;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body, html {
+  height: 100%;
+  font-family: 'Arial', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Encabezado */
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 20px 40px;
+  display: flex;
+  justify-content: center; /* centramos el título */
+  align-items: center;
+  z-index: 1000;
+  background: rgba(0,0,0,0.85); /* fondo oscuro para que siempre se vea */
+}
+
+header h1 {
+  font-size: 28px;
+  font-weight: bold;
+  letter-spacing: 4px;
+  color: rgb(255, 255, 255);
+}
+
+/* Botón hamburguesa */
+.menu-toggle {
+  font-size: 30px;
+  cursor: pointer;
+  z-index: 1001;
+  position: fixed;
+  top: 25px;
+  right: 30px;
+  color: rgb(250, 248, 248);
+}
+
+.menu {
+  position: fixed;
+  top: 0;
+  right: -250px;
+  height: 100vh;
+  width: 250px;
+  background: rgba(0,0,0,0.9);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: right 0.3s ease-in-out;
+  padding: 20px;
+  z-index: 999;
+}
+
+.menu a {
+  color: white;
+  text-decoration: none;
+  font-size: 18px;
+  margin: 15px 0;
+  transition: color 0.3s;
+}
+
+.menu a:hover {
+  color: #c9a857;
+}
+
+.menu.active {
+  right: 0;
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  margin-top: 80px; /* espacio para no tapar el header */
+}
+
+/* Visor de imágenes */
+.image-viewer {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.image-viewer img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none; /* todas ocultas */
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.image-viewer img.active {
+  display: block; /* solo la actual visible */
+}
+
+/* Flechas de navegación */
+.prev, .next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 40px;
+  color: white;
+  background: rgba(0,0,0,0.4);
+  border: none;
+  cursor: pointer;
+  padding: 10px;
+  border-radius: 50%;
+  z-index: 100;
+  transition: background 0.3s;
+}
+
+.prev:hover, .next:hover {
+  background: rgba(255,255,255,0.6);
+  color: black;
+}
+
+.prev {
+  left: 20px;
+}
+
+.next {
+  right: 20px;
+}
+
+/* Texto centrado en hero */
+.overlay {
+  position: absolute;
+  top: 80%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: rgb(255, 255, 255);
+  font-size:20px;
+}
+
+.overlay h1 {
+  font-size: 24px;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  border: 1px solid white;
+  color: white;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: white;
+  color: rgb(0, 0, 0);
+}
+
+body{
+    background-color:black
+}
+
+
+/* General */
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f2f2f2;
+    color: #ffffff;
+}
+
+/* Contenedor principal dividido en dos columnas */
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Columna izquierda */
+.left {
+    flex: 1;
+    background-color: #000000;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Columna derecha */
+.right {
+    flex: 1;
+    background-color: #000000;
+    padding: 40px;
+}
+
+/* Videos */
+video {
+    width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+/* Imágenes */
+img {
+    width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+/* Enlace de ubicación */
+.ubicacion {
+    display: inline-block;
+    text-decoration: none;
+    background-color: #b40202;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.ubicacion:hover {
+    background-color: #a50101;
+}
+
+/* Texto columna derecha */
+.right h1 {
+    color: #ffffff;
+    margin-bottom: 20px;
+}
+
+.right p {
+    line-height: 1.6;
+    margin-bottom: 15px;
+}

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Ventas - MAHER</title>
+    <link rel="stylesheet" href="venta.css">
+</head>
+<body>
+    <div class="container">
+        <header class="page-header">
+            <h1>REGISTRO DE VENTAS - MAHER</h1>
+            <p>Sistema de gestión de ventas y compras</p>
+        </header>
+
+        <div class="sales-dashboard">
+            <!-- Primera Sección: Productos Vendidos -->
+            <div class="section products-section">
+                <h2>📦 PRODUCTOS VENDIDOS</h2>
+                <div class="section-content">
+                    <div class="products-list" id="products-list">
+                        <!-- Los productos vendidos se cargarán aquí dinámicamente -->
+                    </div>
+                    <div class="empty-state" id="empty-products">
+                        <p>No hay productos vendidos registrados</p>
+                    </div>
+                    <div class="section-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Total Productos:</span>
+                            <span class="stat-value" id="total-products">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Productos Únicos:</span>
+                            <span class="stat-value" id="unique-products">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Segunda Sección: Dinero Obtenido -->
+            <div class="section money-section">
+                <h2>💰 DINERO OBTENIDO</h2>
+                <div class="section-content">
+                    <div class="money-details" id="money-details">
+                        <!-- Los detalles de dinero se cargarán aquí -->
+                    </div>
+                    <div class="empty-state" id="empty-money">
+                        <p>No hay transacciones registradas</p>
+                    </div>
+                    <div class="section-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Total Ventas:</span>
+                            <span class="stat-value" id="total-sales">$0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Venta Promedio:</span>
+                            <span class="stat-value" id="average-sale">$0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tercera Sección: Formulario de Compradores -->
+            <div class="section buyers-section">
+                <h2>👥 QUIÉN COMPRÓ</h2>
+                <div class="section-content">
+                    <div class="buyers-list" id="buyers-list">
+                        <!-- La información de compradores se cargará aquí -->
+                    </div>
+                    <div class="empty-state" id="empty-buyers">
+                        <p>No hay información de compradores</p>
+                    </div>
+                    <div class="section-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Clientes Únicos:</span>
+                            <span class="stat-value" id="unique-buyers">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Compras Hoy:</span>
+                            <span class="stat-value" id="today-sales">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Botones de acción -->
+        <div class="actions-container">
+            <button onclick="window.location.href='MODULO.html'" class="back-btn">
+                ← Volver al Panel Principal
+            </button>
+            <button id="clear-sales" class="clear-btn">
+                🗑️ Limpiar Registros
+            </button>
+            <button id="export-data" class="export-btn">
+                📊 Exportar Datos
+            </button>
+            <button id="simulate-sale" class="simulate-btn">
+                🧪 Simular Venta
+            </button>
+        </div>
+
+        <!-- Resumen General -->
+        <div class="summary-section">
+            <h3>📈 RESUMEN GENERAL</h3>
+            <div class="summary-cards">
+                <div class="summary-card">
+                    <div class="summary-icon">🛒</div>
+                    <div class="summary-content">
+                        <div class="summary-number" id="total-transactions">0</div>
+                        <div class="summary-label">Transacciones Totales</div>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-icon">💵</div>
+                    <div class="summary-content">
+                        <div class="summary-number" id="total-revenue">$0</div>
+                        <div class="summary-label">Ingresos Totales</div>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-icon">👥</div>
+                    <div class="summary-content">
+                        <div class="summary-number" id="total-customers">0</div>
+                        <div class="summary-label">Clientes Atendidos</div>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-icon">📊</div>
+                    <div class="summary-content">
+                        <div class="summary-number" id="avg-transaction">$0</div>
+                        <div class="summary-label">Ticket Promedio</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        // Después de confirmar una venta
+registrarVentaEnInventario(nombreProducto, cantidad, precio, nombreCliente);
+    </script>
+    
+    <script src="venta.js"></script>
+</body>
+</html>

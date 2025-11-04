@@ -1,0 +1,151 @@
+/* ======== RESET GENERAL ======== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body, html {
+  height: 100%;
+  overflow-x: hidden;
+}
+
+/* ======== FONDO ======== */
+body {
+  background: linear-gradient(120deg, #000000, #ffffff);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ======== ENCABEZADO Y MENÚ ======== */
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 20px 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.85);
+}
+
+header h1 {
+  font-size: 28px;
+  font-weight: bold;
+  letter-spacing: 4px;
+  color: white;
+}
+
+.menu-toggle {
+  font-size: 30px;
+  cursor: pointer;
+  z-index: 1001;
+  position: fixed;
+  top: 25px;
+  right: 30px;
+  color: white;
+}
+
+.menu {
+  position: fixed;
+  top: 0;
+  right: -250px;
+  height: 100vh;
+  width: 250px;
+  background: rgba(0, 0, 0, 0.9);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: right 0.3s ease-in-out;
+  padding: 20px;
+  z-index: 999;
+}
+
+.menu a {
+  color: white;
+  text-decoration: none;
+  font-size: 18px;
+  margin: 15px 0;
+  transition: color 0.3s;
+}
+
+.menu a:hover {
+  color: #c9a857;
+}
+
+.menu.active {
+  right: 0;
+}
+
+/* ======== FORMULARIO ======== */
+.container {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  padding: 40px;
+  width: 350px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+  color: white;
+  text-align: center;
+  margin-top: 80px;
+}
+
+h2 {
+  color: white;
+  font-size: 30px;
+  margin-bottom: 20px;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border: none;
+  border-radius: 5px;
+  outline: none;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  background-color: #8d0404;
+  color: white;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+button:hover {
+  background-color: #e60000;
+}
+
+p {
+  margin-top: 15px;
+}
+
+a {
+  color: #ff0000b9;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.hidden {
+  display: none;
+}
+
+.message {
+  margin-top: 15px;
+  padding: 10px;
+  font-weight: 600;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 5px;
+  display: none;
+}

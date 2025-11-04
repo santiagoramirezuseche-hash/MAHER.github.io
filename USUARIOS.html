@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicios de Sesión - MAHER</title>
+    <link rel="stylesheet" href="USUARIOS.css">
+</head>
+<body>
+    <div class="container">
+        <header class="page-header">
+            <h1>INICIOS DE SESIÓN DE MAHER</h1>
+            <p>Registro de accesos al sistema</p>
+        </header>
+
+        <div class="sessions-container">
+            <div class="sessions-table-container">
+                <table class="sessions-table">
+                    <thead>
+                        <tr>
+                            <th class="email-header">Correos</th>
+                            <th class="datetime-header">Hora y Fecha</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sessions-tbody">
+                        <!-- Las sesiones se cargarán aquí dinámicamente -->
+                    </tbody>
+                </table>
+                
+                <div class="empty-state" id="empty-state">
+                    <p>No hay registros de sesiones aún</p>
+                </div>
+            </div>
+
+            <div class="actions-container">
+                <button onclick="window.location.href='MODULO.html'" class="back-btn">
+                    ← Volver al Panel Principal
+                </button>
+                <button id="clear-sessions" class="clear-btn">
+                    🗑️ Limpiar Registros
+                </button>
+            </div>
+
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-number" id="total-sessions">0</div>
+                    <div class="stat-label">Total de Sesiones</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="unique-users">0</div>
+                    <div class="stat-label">Usuarios Únicos</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="last-access">-</div>
+                    <div class="stat-label">Último Acceso</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="USUARIOS.js"></script>
+</body>
+</html>

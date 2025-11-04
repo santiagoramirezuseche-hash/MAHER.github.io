@@ -1,0 +1,262 @@
+/* Reset */
+div h2{
+    justify-content:center;
+    color:rgb(255, 255, 255);
+    font-size:45px;
+    font-family:"Robot",serif;
+}
+body{
+    background-color:black;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body, html {
+  height: 100%;
+  font-family: 'Arial', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Encabezado */
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 20px 40px;
+  display: flex;
+  justify-content: center; /* centramos el título */
+  align-items: center;
+  z-index: 1000;
+  background: rgba(0,0,0,0.85); /* fondo oscuro para que siempre se vea */
+}
+
+header h1 {
+  font-size: 28px;
+  font-weight: bold;
+  letter-spacing: 4px;
+  color: white;
+}
+
+/* Botón hamburguesa */
+.menu-toggle {
+  font-size: 30px;
+  cursor: pointer;
+  z-index: 1001;
+  position: fixed;
+  top: 25px;
+  right: 30px;
+  color: white;
+}
+
+.menu {
+  position: fixed;
+  top: 0;
+  right: -250px;
+  height: 100vh;
+  width: 250px;
+  background: rgba(0,0,0,0.9);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: right 0.3s ease-in-out;
+  padding: 20px;
+  z-index: 999;
+}
+
+.menu a {
+  color: white;
+  text-decoration: none;
+  font-size: 18px;
+  margin: 15px 0;
+  transition: color 0.3s;
+}
+
+.menu a:hover {
+  color: #c9a857;
+}
+
+.menu.active {
+  right: 0;
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  margin-top: 80px; /* espacio para no tapar el header */
+}
+
+/* Visor de imágenes */
+.image-viewer {
+  width: 100%;
+  height: 500px;
+  position: relative;
+}
+
+.image-viewer img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none; /* todas ocultas */
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.image-viewer img.active {
+  display: block; /* solo la actual visible */
+}
+
+/*SEPARACION*/
+/* Reset */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: Arial, sans-serif;
+  background: #000000;
+  color: #ffffff;
+}
+
+/* Catálogo en 4 columnas */
+.catalogo {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+  max-width: 1300px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+/* Producto */
+.producto {
+  text-align: left;
+}
+
+/* Slider */
+.slider {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+.slides {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+}
+
+.slides img {
+  width: 100%;
+  height: auto;
+  flex-shrink: 0;
+}
+
+/* Botones */
+.prev, .next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.5);
+  color: white;
+  border: none;
+  padding: 10px;
+  cursor: pointer;
+  border-radius: 50%;
+}
+
+.prev { left: 10px; }
+.next { right: 10px; }
+
+/* Nombre y precio */
+.producto h3 {
+  font-size: 16px;
+  font-weight: normal;
+  margin: 10px 0 5px;
+}
+
+.precio {
+  font-size: 15px;
+  font-weight: normal;
+}
+
+/* Responsivo */
+@media (max-width: 1100px) {
+  .catalogo { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .catalogo { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 500px) {
+  .catalogo { grid-template-columns: 1fr; }
+}
+
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #000;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+
+/* Catálogo */
+.catalogo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+/* Tarjetas */
+.card {
+  background: #111;
+  border-radius: 10px;
+  padding: 10px;
+  text-align: center;
+  color: #fff;
+  overflow: hidden;
+  transition: transform 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+/* Imagen con efecto movimiento */
+.img-container {
+  width: 100%;
+  height: 320px;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.img-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.img-container:hover img {
+  transform: scale(1.1); /* zoom suave */
+}
+
+h3 {
+  font-size: 18px;
+  margin: 10px 0 5px;
+}
+
+.price {
+  font-size: 16px;
+  color: #f0c040;
+}
+

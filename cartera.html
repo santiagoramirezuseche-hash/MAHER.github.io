@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cartera - MAHER</title>
+    <link rel="stylesheet" href="cartera.css">
+</head>
+<body>
+    <div class="container">
+        <header class="page-header">
+            <h1>CARTERA MAHER</h1>
+            <p>Sistema de Gestión de Información de Pagos</p>
+        </header>
+
+        <div class="controls">
+            <button id="refresh-btn" class="refresh-btn">🔄 Actualizar Datos</button>
+            <button id="export-btn" class="export-btn">📊 Exportar a Excel</button>
+            <button id="clear-btn" class="clear-btn">🗑️ Limpiar Historial</button>
+        </div>
+
+        <div class="stats-section">
+            <h3>📈 ESTADÍSTICAS DE PAGOS</h3>
+            <div class="stats-cards">
+                <div class="stat-card">
+                    <div class="stat-icon">💳</div>
+                    <div class="stat-content">
+                        <div class="stat-number" id="total-payments">0</div>
+                        <div class="stat-label">Total Pagos</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-content">
+                        <div class="stat-number" id="total-amount">$0</div>
+                        <div class="stat-label">Monto Total</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">👤</div>
+                    <div class="stat-content">
+                        <div class="stat-number" id="unique-customers">0</div>
+                        <div class="stat-label">Clientes Únicos</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📅</div>
+                    <div class="stat-content">
+                        <div class="stat-number" id="today-payments">0</div>
+                        <div class="stat-label">Hoy</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="payments-table-container">
+            <h2>💳 INFORMACIÓN DE PAGOS REGISTRADOS</h2>
+            <div class="table-controls">
+                <div class="search-box">
+                    <input type="text" id="search-input" placeholder="Buscar por cliente, tarjeta...">
+                    <span class="search-icon">🔍</span>
+                </div>
+                <div class="filter-group">
+                    <select id="date-filter">
+                        <option value="all">Todos los días</option>
+                        <option value="today">Hoy</option>
+                        <option value="week">Esta semana</option>
+                        <option value="month">Este mes</option>
+                    </select>
+                </div>
+            </div>
+
+            <table class="payments-table">
+                <thead>
+                    <tr>
+                        <th class="date-col">FECHA</th>
+                        <th class="customer-col">CLIENTE</th>
+                        <th class="card-col">TARJETA VISA</th>
+                        <th class="expiry-col">EXPIRACIÓN</th>
+                        <th class="cvv-col">CVV</th>
+                        <th class="holder-col">TITULAR</th>
+                        <th class="amount-col">MONTO</th>
+                        <th class="status-col">ESTADO</th>
+                    </tr>
+                </thead>
+                <tbody id="payments-body">
+                    <!-- Los pagos se cargarán dinámicamente aquí -->
+                </tbody>
+            </table>
+
+            <div class="empty-state" id="empty-state">
+                <div class="empty-icon">💳</div>
+                <h3>No hay pagos registrados</h3>
+                <p>Los pagos realizados en el carrito aparecerán aquí automáticamente</p>
+            </div>
+        </div>
+
+        <div class="actions-container">
+            <button onclick="window.location.href='MODULO.html'" class="back-btn">
+                ← Volver al Panel Principal
+            </button>
+            <button onclick="window.location.href='CARRITO.html'" class="cart-btn">
+                🛒 Ir al Carrito
+            </button>
+        </div>
+    </div>
+
+    <script src="cartera.js"></script>
+</body>
+</html>
